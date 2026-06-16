@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book an Appointment | LV Barber</title>
+    <meta
+      name="description"
+      content="Request an appointment at LV Barber in Falls Church, VA, or call the shop directly for current availability."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header solid" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="LV Barber home">
+        <span class="brand-mark">LV</span>
+        <span>LV Barber</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="reviews.html">Reviews</a>
+        <a class="active" href="book.html">Book</a>
+      </nav>
+      <a class="header-call" href="tel:+17032374772">Call</a>
+    </header>
+
+    <main class="page">
+      <section class="page-hero narrow" aria-labelledby="book-title">
+        <p class="eyebrow">Appointments</p>
+        <h1 id="book-title">Book LV Barber.</h1>
+        <p>
+          For fastest availability, call the shop. You can also request a
+          preferred service, barber, date, and time below.
+        </p>
+      </section>
+
+      <section class="booking-layout" aria-label="Booking options">
+        <aside class="booking-aside">
+          <h2>Call to book</h2>
+          <p>Confirm hours, current pricing, barber availability, and walk-ins.</p>
+          <a class="button primary" href="tel:+17032374772">(703) 237-4772</a>
+          <div class="mini-info">
+            <span>Located in Broadfalls</span>
+            <strong>809B W Broad St, Falls Church, VA 22046</strong>
+          </div>
+        </aside>
+
+        <form
+          class="booking-form"
+          name="appointment-request"
+          method="post"
+          action="thank-you.html"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="appointment-request" />
+          <p class="hidden">
+            <label>Do not fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <div class="field-pair">
+            <label>
+              Name
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Phone
+              <input name="phone" type="tel" autocomplete="tel" required />
+            </label>
+          </div>
+
+          <label>
+            Service
+            <select name="service" required>
+              <option value="">Choose a service</option>
+              <option>Men's haircut</option>
+              <option>Fade</option>
+              <option>Beard trim</option>
+              <option>Hot towel shave</option>
+              <option>Kids' cut</option>
+              <option>Razor cut</option>
+              <option>Wash, cut, and dry</option>
+              <option>Massage & hot towel finish</option>
+              <option>Other / not sure</option>
+            </select>
+          </label>
+
+          <div class="field-pair">
+            <label>
+              Preferred barber
+              <select name="preferred-barber">
+                <option>No preference</option>
+                <option>Annie</option>
+                <option>Simone</option>
+              </select>
+            </label>
+            <label>
+              Preferred date
+              <input name="preferred-date" type="date" />
+            </label>
+          </div>
+
+          <label>
+            Preferred time
+            <input name="preferred-time" type="text" placeholder="Morning, afternoon, or a specific time" />
+          </label>
+
+          <label>
+            Notes
+            <textarea
+              name="notes"
+              rows="5"
+              placeholder="Haircut style, beard details, kids' cut notes, or anything the barber should know"
+            ></textarea>
+          </label>
+
+          <button class="button primary" type="submit">Send request</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>LV Barber</p>
+      <p>Barber shop in Falls Church, VA</p>
+    </footer>
+    <script>
+      const requestedService = new URLSearchParams(window.location.search).get("service");
+      const serviceSelect = document.querySelector('select[name="service"]');
+
+      if (requestedService && serviceSelect) {
+        const matchingOption = Array.from(serviceSelect.options).find(
+          (option) => option.textContent.trim().toLowerCase() === requestedService.trim().toLowerCase()
+        );
+
+        if (matchingOption) {
+          serviceSelect.value = matchingOption.value;
+        }
+      }
+    </script>
+  </body>
+</html>
